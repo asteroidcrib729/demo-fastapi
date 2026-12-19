@@ -3,9 +3,14 @@
 !.env.example
 .venv/
 .uv-cache/
+.ruff_cache/
 __pycache__/
 *.py[cod]
-.ruff_cache/
+*.egg-info/
+dist/
+build/
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json

@@ -9,7 +9,7 @@ from fastapi import FastAPI, HTTPException, Query
 from psycopg.rows import dict_row
 from pydantic import BaseModel
 
-load_dotenv(Path(__file__).with_name(".env.local"))
+load_dotenv(Path(__file__).resolve().parents[2] / ".env.local")
 
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 if not DATABASE_URL:

@@ -8,13 +8,13 @@ import psycopg
 from fastapi.testclient import TestClient
 
 with patch.dict(os.environ, {"DATABASE_URL": "postgres://unused.invalid/postgres"}):
-    from main import app
+    from demo_fastapi.main import app
 
 
 class RecordsAPITests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(app)
-        self.connect_patch = patch("main.psycopg.connect")
+        self.connect_patch = patch("demo_fastapi.main.psycopg.connect")
         self.connect = self.connect_patch.start()
         self.addCleanup(self.connect_patch.stop)
         self.connection = self.connect.return_value.__enter__.return_value

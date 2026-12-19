@@ -1,6 +1,9 @@
 {
   "recommendations": [
     "ms-python.python",
-    "meta.pyrefly"
+    "meta.pyrefly",
+    "charliermarsh.ruff",
+    "ms-python.debugpy",
+    "davidanson.vscode-markdownlint"
   ]
 }

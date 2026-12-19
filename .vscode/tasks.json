@@ -1,0 +1,118 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "demo-fastapi: sync environment",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "--cache-dir",
+        ".venv/.uv-cache",
+        "sync",
+        "--locked"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "demo-fastapi: run dev server",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "--cache-dir",
+        ".venv/.uv-cache",
+        "run",
+        "--locked",
+        "python",
+        "-B",
+        "-m",
+        "uvicorn",
+        "demo_fastapi.main:app",
+        "--reload"
+      ],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "demo-fastapi: setup database",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "--cache-dir",
+        ".venv/.uv-cache",
+        "run",
+        "--locked",
+        "python",
+        "-B",
+        "-m",
+        "demo_fastapi.setup_database"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "demo-fastapi: tests",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "--cache-dir",
+        ".venv/.uv-cache",
+        "run",
+        "--locked",
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "demo-fastapi: lint",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "--cache-dir",
+        ".venv/.uv-cache",
+        "run",
+        "--locked",
+        "ruff",
+        "check",
+        "."
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "demo-fastapi: format check",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "--cache-dir",
+        ".venv/.uv-cache",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "demo-fastapi: build wheel & sdist",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "--cache-dir",
+        ".venv/.uv-cache",
+        "build",
+        "--out-dir",
+        ".venv/dist"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}
